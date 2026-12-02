@@ -7,8 +7,14 @@ students_db = [
 
 
 def get_average_grade(student):
-    # Считает средний балл студента
-    return sum(student["grades"]) / len(student["grades"])
+    # Считает средний балл студента, игнорируя не-числа (включая bool)
+    valid_grades = [
+        g for g in student.get("grades", [])
+        if isinstance(g, (int, float)) and not isinstance(g, bool)
+    ]
+    if not valid_grades:
+        return 0
+    return sum(valid_grades) / len(valid_grades)
 
 
 def find_student_by_id(student_id):
