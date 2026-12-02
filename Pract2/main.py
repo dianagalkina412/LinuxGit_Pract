@@ -13,9 +13,13 @@ def get_average_grade(student):
 
 def find_student_by_id(student_id):
     # Ищет студента по ID
+    try:
+        student_id = int(student_id)
+    except ValueError:
+        return None
     for student in students_db:
-        if student["id"] == student_id:
-            return student
+	if student["id"] == student_id:
+	    return student
     return None
 
 
